@@ -25,34 +25,23 @@ UI Elements contains Views and ViewControllers, required for building User Inter
 
 # Integration
 
-We support both Cocoapod integration and SPM (Swift Package Manager). Cocoapod support will be removed in the near future.
-
-## Cocoapod integration
-
-Lifeshare SDK is distributed as a cocoapod
-
-Add these lines to your `Podfile` and update: `pod install`
-
-    source 'git@git.dev.bitnomica.com:repo/cocoapods.git'
-
-    pod 'LifeshareSDK'
-    # pod 'LifeshareSDK/Advertising'  # if advertisingmodule is required
+Lifeshare SDK is distributed as a Swift package (SPM).
 
 ## Swift Package Manager
 
-LifeshareSDK is served from a private GIT repository (git.dev.bitnomica.com). Since this is no public server, a SSH key is required to access the repository. A key can be obtained by contacting sales.
+LifeshareSDK is served from a private Git repository on GitHub. A read-only SSH key is required to access it. A key can be obtained by contacting sales.
 
 XCode is a bit tough on ssh-keys. The proper way to install the key is as follows:
 
 1.  Close XCode completely (all windows)
 
-2.  Copy the obtained key to ~/.ssh/git-dev-bitnomica-com
+2.  Copy the obtained key to ~/.ssh/lifeshare-sdk
 
-3.  run `ssh-add --apple-use-keychain ~/.ssh/git-dev-bitnomica-com`
+3.  run `ssh-add --apple-use-keychain ~/.ssh/lifeshare-sdk`
 
 4.  Start XCode and open your project.
 
-5.  Add a new package dependency for your project. Add this url as a package dependency in XCode or in your Packages.swift: `git@git.dev.bitnomica.com:/home/git/repo/lifeshare-sdk-ios.git`
+5.  Add a new package dependency for your project. Add this url as a package dependency in XCode or in your Packages.swift: `git@github.com:Bitnomica/lifeshare-sdk-ios.git`
 
 6.  Select LifeshareSDK (and LifeshareSDKAdvertising if required) to your target. We recommend to use `up to next Major version` and use the latest version
 
@@ -64,7 +53,7 @@ XCode is a bit tough on ssh-keys. The proper way to install the key is as follow
 
 In essence this boils down to:
 
-1.  Make sure the git.dev.bitnomica.com public host key is added to the known_hosts file.
+1.  Make sure the github.com public host key is added to the known_hosts file (see <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints>).
 
 2.  Make sure the SSH Key is added to the SSH Agent before running xcodebuild
 
