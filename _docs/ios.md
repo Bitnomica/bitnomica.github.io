@@ -25,38 +25,35 @@ UI Elements contains Views and ViewControllers, required for building User Inter
 
 # Integration
 
-We support both Cocoapod integration and SPM (Swift Package Manager). Cocoapod support will be removed in the near future.
+Lifeshare SDK is distributed as a binary Swift package (SPM): `LifeshareSDK` as a prebuilt xcframework, plus `LifeshareSDKAdvertising` as source. The package is served from a private repository on GitHub:
 
-## Cocoapod integration
+`git@github.com:Bitnomica/lifeshare-sdk-ios-binary.git`
 
-Lifeshare SDK is distributed as a cocoapod
+## Access
 
-Add these lines to your `Podfile` and update: `pod install`
+A read-only SSH key is required to access the repository. A key can be obtained by contacting sales.
 
-    source 'git@git.dev.bitnomica.com:repo/cocoapods.git'
+GitHub accepts the first SSH key it recognises. If you also have a key for your own GitHub account loaded, GitHub signs you in with that key and reports that the repository does not exist. To make SSH use the Lifeshare key for this repository only:
 
-    pod 'LifeshareSDK'
-    # pod 'LifeshareSDK/Advertising'  # if advertisingmodule is required
+1.  Copy the obtained key to `~/.ssh/lifeshare-sdk` and run `chmod 600 ~/.ssh/lifeshare-sdk`.
+
+2.  Add this to `~/.ssh/config`:
+
+        Host github-lifeshare-sdk
+          HostName github.com
+          User git
+          IdentityFile ~/.ssh/lifeshare-sdk
+          IdentitiesOnly yes
+
+3.  Check access with `git ls-remote git@github-lifeshare-sdk:Bitnomica/lifeshare-sdk-ios-binary.git`. It should list the release tags.
 
 ## Swift Package Manager
 
-LifeshareSDK is served from a private GIT repository (git.dev.bitnomica.com). Since this is no public server, a SSH key is required to access the repository. A key can be obtained by contacting sales.
+1.  Add a package dependency with this URL, in Xcode or in your Package.swift: `git@github-lifeshare-sdk:Bitnomica/lifeshare-sdk-ios-binary.git`
 
-XCode is a bit tough on ssh-keys. The proper way to install the key is as follows:
+2.  Add the `LifeshareSDK` product to your target, or `LifeshareSDKWithAdvertising` if you show ads (its module is `LifeshareSDKAdvertising`). We recommend "Up to Next Major Version" from the latest release.
 
-1.  Close XCode completely (all windows)
-
-2.  Copy the obtained key to ~/.ssh/git-dev-bitnomica-com
-
-3.  run `ssh-add --apple-use-keychain ~/.ssh/git-dev-bitnomica-com`
-
-4.  Start XCode and open your project.
-
-5.  Add a new package dependency for your project. Add this url as a package dependency in XCode or in your Packages.swift: `git@git.dev.bitnomica.com:/home/git/repo/lifeshare-sdk-ios.git`
-
-6.  Select LifeshareSDK (and LifeshareSDKAdvertising if required) to your target. We recommend to use `up to next Major version` and use the latest version
-
-7.  Build
+3.  Build.
 
 # CI Integration
 
@@ -64,9 +61,9 @@ XCode is a bit tough on ssh-keys. The proper way to install the key is as follow
 
 In essence this boils down to:
 
-1.  Make sure the git.dev.bitnomica.com public host key is added to the known_hosts file.
+1.  Make sure the github.com public host key is added to the known_hosts file (see <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints>).
 
-2.  Make sure the SSH Key is added to the SSH Agent before running xcodebuild
+2.  Install the key and the `~/.ssh/config` entry from [Access](#access) before running xcodebuild.
 
 # Data Models
 
