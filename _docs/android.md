@@ -33,31 +33,32 @@ Add the following lines to the corresponding sections:
 allprojects {
     ...
     maven {
-      url "https://maven.dev.bitnomica.com/releases"
+      url "https://maven.pkg.github.com/Bitnomica/lifeshare-sdk-android-releases"
       credentials {
-        username  "${bitnomicaReleasesUsername}"
-        password = "${bitnomicaReleasesPassword}"
+        username = "${githubUsername}"
+        password = "${githubPassword}"
       }
     }
     ...
 }
 ```
 
-Insert the following snippet in your local `gradle.properties`. Replace the username and password with the credentials provided by us:
+Insert the following snippet in your local `gradle.properties`. The package is public, but GitHub Packages still requires a login: use any GitHub username and a classic personal access token with the `read:packages` scope:
 
 ``` gradle
 ...
-bitnomicaReleasesUsername=<username>
-bitnomicaReleasesPassword=<password>
+githubUsername=<username>
+githubPassword=<token>
 ```
 
-Target-level build.gradle
+Target-level build.gradle. The versions are listed on the
+[package page](https://github.com/Bitnomica/lifeshare-sdk-android-releases/packages):
 
 ``` gradle
 ...
 dependencies {
     ...
-    implementation 'com.bitnomica:LifeshareSDK:4.0.8'
+    implementation 'com.bitnomica:lifeshare-sdk:<version>'
 }
 ```
 
